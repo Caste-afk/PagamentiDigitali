@@ -30,12 +30,17 @@ namespace PagamentiDigitali
 
         public bool Autentica(string pub, string priv)
         {
-            return true;
+            if (pub == numeroCarta.ToString() && priv == password)
+            {
+                return true;
+            }
+            return false;
         }
 
-        public void Disconnetti()
-        {
 
+        public string Disconnetti()
+        {
+            return "Disconnessione in corso...";
         }
     }
 }

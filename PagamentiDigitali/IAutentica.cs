@@ -9,6 +9,6 @@ namespace PagamentiDigitali
     internal interface IAutentica
     {
         bool Autentica(string pub, string priv);
-        void Disconnetti();
+        string Disconnetti();
     }
 }
