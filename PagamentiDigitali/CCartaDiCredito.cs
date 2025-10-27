@@ -12,14 +12,14 @@ namespace PagamentiDigitali
         private DateOnly scadenza;
         private string password;
 
-        public CCartaDiCredito(int numeroCarta, DateOnly scadenza, string password, float saldoDisponibile) : base(saldoDisponibile)
+        public CCartaDiCredito(string nome, int numeroCarta, DateOnly scadenza, string password, decimal saldoDisponibile) : base(saldoDisponibile, nome)
         {
             this.numeroCarta = numeroCarta;
             this.scadenza = scadenza;
             this.password = password;
         }
 
-        public override string StampaScontrino(float p)
+        public override string StampaScontrino(decimal p)
         {
             string tot = $"Scontrino:\n" +
                 $"Numero carta: {numeroCarta}\n" +
@@ -37,10 +37,11 @@ namespace PagamentiDigitali
             return false;
         }
 
-
         public string Disconnetti()
         {
             return "Disconnessione in corso...";
         }
+
+        
     }
 }

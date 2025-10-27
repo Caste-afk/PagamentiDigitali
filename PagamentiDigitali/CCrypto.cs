@@ -10,10 +10,11 @@ namespace PagamentiDigitali
     {
         private string id;
 
-        public CCrypto(string id, float saldoDisponibile):base(saldoDisponibile) {
+        
+        public CCrypto(string nome, string id, decimal saldoDisponibile):base(saldoDisponibile, nome ) {
             this.id = id;
         }
-        public override string StampaScontrino(float p)
+        public override string StampaScontrino(decimal p)
         {
             string tot = $"Scontrino:\n" +
                 $"Identificativo wallet: {id}\n" +

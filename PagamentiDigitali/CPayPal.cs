@@ -11,7 +11,7 @@ namespace PagamentiDigitali
         private string email;
         private string password;
 
-        public CPayPal(string email, string password, float saldoDisponibile) : base(saldoDisponibile)
+        public CPayPal(string nome, string email, string password, decimal saldoDisponibile) : base(saldoDisponibile, nome)
         {
             this.email = email;
             this.password = password;
@@ -31,7 +31,7 @@ namespace PagamentiDigitali
             return "Disconnessione in corso";
         }
 
-        public override string StampaScontrino(float p)
+        public override string StampaScontrino(decimal p)
         {
             string tot = $"Scontrino:\n" +
                 $"Email: {email}\n" +

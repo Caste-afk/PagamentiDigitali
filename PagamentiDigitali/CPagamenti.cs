@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -8,14 +9,15 @@ namespace PagamentiDigitali
 {
     internal abstract class CPagamenti
     {
-        protected float saldoDisponibile;
-
-        protected CPagamenti(float saldoDisponibile)
+        protected decimal saldoDisponibile;
+        public string nome { get; private set; }
+        protected CPagamenti(decimal saldoDisponibile, string nome)
         {
             this.saldoDisponibile = saldoDisponibile;
+            this.nome = nome;
         }
 
-        private bool VerificaDisponibilita(float p)
+        private bool VerificaDisponibilita(decimal p)
         {
             if(p<= saldoDisponibile)
             {
@@ -27,7 +29,7 @@ namespace PagamentiDigitali
             }
         }
 
-        protected void EseguiTransazione(float p)
+        public void EseguiTransazione(decimal p)
         {
             if (VerificaDisponibilita(p))
             {
@@ -35,7 +37,7 @@ namespace PagamentiDigitali
             }
         }
 
-        public abstract string StampaScontrino(float p);
+        public abstract string StampaScontrino(decimal p);
 
     }
 }
